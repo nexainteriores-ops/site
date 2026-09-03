@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexa Interiores - Documentação da API e Recursos para Desenvolvedores & Agentes</title>
+    <link rel="canonical" href="https://nexainteriores.com.br/docs" />
+    <meta name="description" content="Documentação oficial da API e interface para agentes autônomos da Nexa Interiores. Endpoints, autenticação, function calling e especificação OpenAPI 3.1.0." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://nexainteriores.com.br/docs" />
+    <meta property="og:title" content="Nexa Interiores Developer API & Agent Portal" />
+    <meta property="og:description" content="Acesse a documentação da API da Nexa Interiores para integração de catálogo, curadoria gratuita e visão computacional." />
+    <meta property="og:image" content="https://nexainteriores.com.br/images/og-image.webp" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" />
+    <style>
+      :root { --brand-gold: #D4AF37; --brand-bg: #06120F; }
+      body { margin: 0; background: var(--brand-bg); color: #fff; font-family: 'Inter', system-ui, sans-serif; line-height: 1.7; }
+      header.nav-header { border-bottom: 1px solid rgba(255,255,255,0.1); padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+      .brand-logo { font-family: 'Outfit', sans-serif; font-weight: bold; font-size: 22px; color: var(--brand-gold); text-decoration: none; }
+      nav a { color: rgba(255,255,255,0.7); text-decoration: none; margin-left: 24px; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+      nav a:hover, nav a.active { color: #fff; }
+      .container { max-width: 960px; margin: 0 auto; padding: 60px 24px 80px; }
+      h1 { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 5vw, 3rem); color: var(--brand-gold); margin-bottom: 24px; line-height: 1.2; }
+      h2 { font-family: 'Outfit', sans-serif; font-size: 1.7rem; color: #fff; margin-top: 44px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
+      h3 { font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: #F9E498; margin-top: 24px; margin-bottom: 12px; }
+      p { color: #d1d5db; font-size: 1.05rem; margin-bottom: 18px; }
+      ul { color: #d1d5db; padding-left: 24px; margin-bottom: 20px; }
+      li { margin-bottom: 8px; }
+      pre { background: #0c1c18; border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 8px; padding: 18px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.9rem; color: #a5c4b0; margin-bottom: 24px; }
+      code { font-family: 'Fira Code', monospace; background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #F9E498; }
+      .badge { display: inline-block; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-right: 8px; }
+      .badge-get { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #059669; }
+      .badge-post { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid #2563eb; }
+      .card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 20px; margin-bottom: 24px; }
+      footer { border-top: 1px solid rgba(255,255,255,0.1); padding: 40px 24px; text-align: center; color: rgba(255,255,255,0.5); font-size: 14px; }
+      footer a { color: var(--brand-gold); text-decoration: none; margin: 0 12px; }
+    </style>
+  </head>
+  <body>
+    <header class="nav-header">
+      <a href="/" class="brand-logo">NEXA INTERIORES</a>
+      <nav>
+        <a href="/">Início</a>
+        <a href="/about">Sobre</a>
+        <a href="/contact">Contato</a>
+        <a href="/docs" class="active">API & Agentes</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <article>
+        <h1>Nexa Interiores Developer API & Recursos para Agentes</h1>
+        <p>Bem-vindo ao portal para desenvolvedores e sistemas de inteligência artificial da <strong>Nexa Interiores</strong>. Aqui você encontra as especificações formais, endpoints REST, protocolos de negociação de conteúdo e diretrizes de chamada de ferramentas (tool/function calling) para interagir programaticamente com nosso ecossistema.</p>
+
+        <h2>Visão Geral e Arquitetura para Agentes</h2>
+        <p>A Nexa Interiores foi construída sob padrões modernos de prontidão para agentes (Agent-Ready Architecture):</p>
+        <ul>
+          <li><strong>Especificação OpenAPI 3.1.0:</strong> Esquemas estritamente tipados disponíveis em <a href="/openapi.json" style="color: var(--brand-gold);">/openapi.json</a> e <a href="/openapi.yaml" style="color: var(--brand-gold);">/openapi.yaml</a> com <code>operationId</code> único em cada rota.</li>
+          <li><strong>Negociação de Conteúdo Markdown:</strong> Em conformidade com o padrão <code>acceptmarkdown.com</code>, ao enviar o cabeçalho <code>Accept: text/markdown</code>, o servidor retorna representações em markdown puro com o header <code>Vary: Accept, Accept-Encoding</code>.</li>
+          <li><strong>Respostas de Erro Estruturadas em JSON:</strong> Nenhuma rota de API retorna HTML em caso de erro. Todas as falhas retornam payloads padronizados com código, mensagem explicativa e sugestão de resolução (hint).</li>
+          <li><strong>Instruções Explícitas de Uso:</strong> Diretrizes para LLMs com critérios de recomendação em <a href="/llms.txt" style="color: var(--brand-gold);">/llms.txt</a> e <a href="/agent-instructions.txt" style="color: var(--brand-gold);">/agent-instructions.txt</a>.</li>
+        </ul>
+
+        <h2>Autenticação e Limites</h2>
+        <p>As rotas de consulta informativa (<code>GET /api/store-info</code> e <code>GET /api/collections</code>) e solicitação de curadoria (<code>POST /api/curation/request</code>) são <strong>públicas e não exigem chave de API</strong>, permitindo que agentes LLM e crawlers consultem informações em tempo real.</p>
+        <p>Endpoints intensivos de processamento de IA (<code>/api/analyze</code> e <code>/api/generate</code>) são protegidos no servidor pelo motor Gemini da Nexa e possuem rate limits por IP.</p>
+
+        <h2>Endpoints Disponíveis</h2>
+
+        <div class="card">
+          <h3><span class="badge badge-get">GET</span> <code>/api/store-info</code></h3>
+          <p>Retorna os dados cadastrais (Name, Address, Phone - NAP), horários de funcionamento e canais de contato oficiais.</p>
+          <p><strong>Exemplo cURL:</strong></p>
+          <pre><code>curl -X GET "https://nexainteriores.com.br/api/store-info" \
+     -H "Accept: application/json"</code></pre>
+          <p><strong>Exemplo de Resposta (200 OK):</strong></p>
+          <pre><code>{
+  "name": "Nexa Interiores",
+  "brand": "Mobiliário de Alto Padrão e Curadoria Gratuita",
+  "address": {
+    "street": "Av. Norma Valério Corrêa",
+    "number": "316",
+    "neighborhood": "Jardim Botânico",
+    "city": "Ribeirão Preto",
+    "state": "SP",
+    "postalCode": "14021-614",
+    "country": "Brasil"
+  },
+  "phone": "+5516997908686",
+  "email": "contato@nexainteriores.com.br",
+  "whatsappUrl": "https://wa.me/5516997908686",
+  "openingHours": {
+    "weekdays": "09:00 - 19:00",
+    "saturday": "09:00 - 13:00",
+    "sunday": "Fechado (Atendimento sob agendamento)"
+  }
+}</code></pre>
+        </div>
+
+        <div class="card">
+          <h3><span class="badge badge-get">GET</span> <code>/api/collections</code></h3>
+          <p>Lista as coleções em destaque e categorias de mobiliário trabalhado pela Nexa.</p>
+          <p><strong>Exemplo cURL:</strong></p>
+          <pre><code>curl -X GET "https://nexainteriores.com.br/api/collections" \
+     -H "Accept: application/json"</code></pre>
+        </div>
+
+        <div class="card">
+          <h3><span class="badge badge-post">POST</span> <code>/api/curation/request</code></h3>
+          <p>Registra o pedido de curadoria gratuita em nome do usuário.</p>
+          <p><strong>Exemplo cURL:</strong></p>
+          <pre><code>curl -X POST "https://nexainteriores.com.br/api/curation/request" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "customerName": "Mariana Souza",
+       "customerPhone": "+5516999998888",
+       "city": "Ribeirão Preto",
+       "roomType": "Living e Jantar Integrados"
+     }'</code></pre>
+        </div>
+
+        <h2>Tratamento Padronizado de Erros (JSON Error Responses)</h2>
+        <p>Todas as falhas nas rotas <code>/api/*</code> respondem com formato JSON previsível para facilitar a recuperação por agentes autônomos:</p>
+        <pre><code>{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "O endpoint GET /api/rota-inexistente não foi encontrado.",
+    "hint": "Consulte a especificação OpenAPI em /openapi.json para verificar os endpoints disponíveis.",
+    "status": 404
+  }
+}</code></pre>
+
+        <h2>Recursos de Especificação</h2>
+        <ul>
+          <li><a href="/openapi.json" style="color: var(--brand-gold);">OpenAPI 3.1.0 Specification (JSON)</a></li>
+          <li><a href="/openapi.yaml" style="color: var(--brand-gold);">OpenAPI 3.1.0 Specification (YAML)</a></li>
+          <li><a href="/llms.txt" style="color: var(--brand-gold);">Guia LLMs (llms.txt)</a></li>
+          <li><a href="/agent-instructions.txt" style="color: var(--brand-gold);">Instruções Operacionais para Agentes (agent-instructions.txt)</a></li>
+          <li><a href="/404.html" style="color: var(--brand-gold);">Página de Recuperação 404</a></li>
+        </ul>
+      </article>
+    </main>
+
+    <footer>
+      <p>© 2026 Nexa Interiores. Todos os direitos reservados.</p>
+      <p>
+        <a href="/">Início</a> |
+        <a href="/about">Sobre Nós</a> |
+        <a href="/contact">Contato</a> |
+        <a href="/privacy">Privacidade</a> |
+        <a href="/docs">API Docs</a> |
+        <a href="/openapi.json">OpenAPI</a> |
+        <a href="/llms.txt">LLMs</a>
+      </p>
+    </footer>
+  </body>
+</html>

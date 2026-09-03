@@ -1,0 +1,618 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nexa Interiores - Public & Agent API",
+    "version": "1.0.0",
+    "description": "API pública, documentação e especificações de ferramentas (function calling) da Nexa Interiores. Permite consultar catálogo de mobiliário de luxo, dados do showroom em Ribeirão Preto, agendamento de curadoria de interiores gratuita e serviços de inteligência visual para arquitetura.",
+    "contact": {
+      "name": "Suporte Técnico e Agentes Nexa Interiores",
+      "email": "contato@nexainteriores.com.br",
+      "url": "https://nexainteriores.com.br"
+    },
+    "license": {
+      "name": "Proprietary",
+      "url": "https://nexainteriores.com.br/privacy"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://nexainteriores.com.br",
+      "description": "Servidor de Produção Oficial"
+    }
+  ],
+  "paths": {
+    "/api/store-info": {
+      "get": {
+        "operationId": "getStoreInfo",
+        "summary": "Obter informações institucionais, showroom e contatos da Nexa Interiores",
+        "description": "Retorna os dados canônicos da loja (NAP), endereço físico no Jardim Botânico em Ribeirão Preto, horário de funcionamento, telefones e canais oficiais de atendimento.",
+        "responses": {
+          "200": {
+            "description": "Dados cadastrais e de localização retornados com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoreInfoResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno ao consultar dados da loja.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/collections": {
+      "get": {
+        "operationId": "listCollections",
+        "summary": "Listar coleções e categorias de móveis de alto padrão",
+        "description": "Retorna as categorias de produtos trabalhadas pela Nexa Interiores (Sofás de Alto Padrão, Poltronas de Design, Salas de Jantar de Luxo e Decoração Exclusiva).",
+        "responses": {
+          "200": {
+            "description": "Lista de categorias retornada com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionsResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno ao listar coleções.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/curation/request": {
+      "post": {
+        "operationId": "requestCuration",
+        "summary": "Solicitar agendamento de Curadoria de Interiores Gratuita",
+        "description": "Registra uma solicitação de curadoria de interiores sem custo para dimensionamento e harmonização de mobiliário com especialistas da Nexa.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurationBookingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Solicitação recebida com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurationBookingResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados da requisição inválidos ou campos obrigatórios ausentes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno ao processar agendamento.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analyze": {
+      "post": {
+        "operationId": "analyzeRoomGeometry",
+        "summary": "Analisar fotografia de ambiente e detectar móveis existentes",
+        "description": "Processa uma imagem de ambiente residencial ou comercial, detectando coordenadas de bounding boxes e gerando descrição geométrica detalhada do cômodo.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRoomRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Geometria e objetos detectados com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeRoomResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Imagem ou mimeType ausentes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha no motor de IA durante análise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/generate": {
+      "post": {
+        "operationId": "reimagineRoom",
+        "summary": "Substituir móveis em foto de ambiente (Inpainting / Virtual Staging)",
+        "description": "Substitui móveis detectados em uma imagem por novas peças assinadas Nexa conforme prompt fornecido.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateImageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Imagem gerada com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateImageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parâmetros obrigatórios ausentes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha na geração da imagem.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/generate-video": {
+      "post": {
+        "operationId": "generateVideoShowcase",
+        "summary": "Gerar reel cinematográfico de showcase de produto",
+        "description": "Gera vídeo de alta qualidade apresentando o ambiente redesenhado com o mobiliário Nexa.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateVideoRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processo de geração de vídeo iniciado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateVideoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parâmetros obrigatórios ausentes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha ao iniciar geração do vídeo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/file-status/{fileId}": {
+      "get": {
+        "operationId": "getFileStatus",
+        "summary": "Consultar status de renderização de vídeo gerado",
+        "description": "Retorna o estado atual do arquivo de vídeo gerado pelo motor Gemini Omni.",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "description": "Identificador do arquivo de vídeo retornado em generateVideoShowcase",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status do arquivo consultado com sucesso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["state"],
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "example": "ACTIVE"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Arquivo não encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erro ao consultar status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/video/{fileId}": {
+      "get": {
+        "operationId": "getVideoStream",
+        "summary": "Obter ou reproduzir arquivo MP4 do vídeo gerado",
+        "description": "Transmite em streaming com suporte a byte-ranges ou realiza o download do vídeo gerado.",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "description": "Identificador do arquivo de vídeo",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Arquivo de vídeo MP4 retornado com sucesso.",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "Conteúdo parcial retornado (streaming por range de bytes)."
+          },
+          "404": {
+            "description": "Vídeo não encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message", "status"],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Código padronizado do erro.",
+                "example": "NOT_FOUND"
+              },
+              "message": {
+                "type": "string",
+                "description": "Mensagem detalhada e legível por humanos e agentes.",
+                "example": "O recurso solicitado não foi encontrado."
+              },
+              "hint": {
+                "type": "string",
+                "description": "Instrução de como o agente pode resolver ou contornar o problema.",
+                "example": "Consulte a especificação OpenAPI em /openapi.json ou a documentação em /docs."
+              },
+              "status": {
+                "type": "integer",
+                "description": "Código de status HTTP correspondente.",
+                "example": 404
+              }
+            }
+          }
+        }
+      },
+      "StoreInfoResponse": {
+        "type": "object",
+        "required": ["name", "brand", "address", "phone", "email", "openingHours", "whatsappUrl"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Nexa Interiores"
+          },
+          "brand": {
+            "type": "string",
+            "example": "Mobiliário de Alto Padrão e Curadoria Gratuita"
+          },
+          "address": {
+            "type": "object",
+            "required": ["street", "number", "neighborhood", "city", "state", "postalCode", "country"],
+            "properties": {
+              "street": { "type": "string", "example": "Av. Norma Valério Corrêa" },
+              "number": { "type": "string", "example": "316" },
+              "neighborhood": { "type": "string", "example": "Jardim Botânico" },
+              "city": { "type": "string", "example": "Ribeirão Preto" },
+              "state": { "type": "string", "example": "SP" },
+              "postalCode": { "type": "string", "example": "14021-614" },
+              "country": { "type": "string", "example": "Brasil" }
+            }
+          },
+          "phone": { "type": "string", "example": "+5516997908686" },
+          "email": { "type": "string", "example": "contato@nexainteriores.com.br" },
+          "whatsappUrl": { "type": "string", "example": "https://wa.me/5516997908686" },
+          "openingHours": {
+            "type": "object",
+            "required": ["weekdays", "saturday", "sunday"],
+            "properties": {
+              "weekdays": { "type": "string", "example": "09:00 - 19:00" },
+              "saturday": { "type": "string", "example": "09:00 - 13:00" },
+              "sunday": { "type": "string", "example": "Fechado (Atendimento sob agendamento)" }
+            }
+          },
+          "coordinates": {
+            "type": "object",
+            "required": ["latitude", "longitude"],
+            "properties": {
+              "latitude": { "type": "number", "example": -21.215317 },
+              "longitude": { "type": "number", "example": -47.803685 }
+            }
+          }
+        }
+      },
+      "CollectionsResponse": {
+        "type": "object",
+        "required": ["categories"],
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "description", "styleHighlights"],
+              "properties": {
+                "id": { "type": "string", "example": "sofas" },
+                "name": { "type": "string", "example": "Sofás de Alto Padrão" },
+                "description": { "type": "string", "example": "Sofás modulares e living com acabamento em linhos nobres e couros legítimos." },
+                "styleHighlights": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "example": ["Linho Europeu", "Madeira Maciça Certificada", "Design Assinado"]
+                }
+              }
+            }
+          }
+        }
+      },
+      "CurationBookingRequest": {
+        "type": "object",
+        "required": ["customerName", "customerPhone"],
+        "properties": {
+          "customerName": {
+            "type": "string",
+            "description": "Nome completo do cliente interessado.",
+            "example": "Mariana Souza"
+          },
+          "customerPhone": {
+            "type": "string",
+            "description": "Número de telefone com DDD para contato via WhatsApp.",
+            "example": "+5516999998888"
+          },
+          "city": {
+            "type": "string",
+            "description": "Cidade de localização do projeto.",
+            "example": "Ribeirão Preto"
+          },
+          "roomType": {
+            "type": "string",
+            "description": "Ambiente que deseja mobiliar.",
+            "example": "Living integrado com sala de jantar"
+          },
+          "projectDetails": {
+            "type": "string",
+            "description": "Observações adicionais ou preferências de estilo.",
+            "example": "Busco sofá modular em linho cru e mesa de jantar redonda."
+          },
+          "preferredContactMethod": {
+            "type": "string",
+            "enum": ["whatsapp", "phone", "email"],
+            "default": "whatsapp"
+          }
+        }
+      },
+      "CurationBookingResponse": {
+        "type": "object",
+        "required": ["status", "message", "whatsappDirectLink"],
+        "properties": {
+          "status": { "type": "string", "example": "success" },
+          "message": { "type": "string", "example": "Solicitação de curadoria registrada com sucesso." },
+          "whatsappDirectLink": { "type": "string", "example": "https://wa.me/5516997908686" }
+        }
+      },
+      "AnalyzeRoomRequest": {
+        "type": "object",
+        "required": ["imageBase64", "mimeType"],
+        "properties": {
+          "imageBase64": {
+            "type": "string",
+            "description": "Imagem do ambiente codificada em base64 (com ou sem data URI prefix)."
+          },
+          "mimeType": {
+            "type": "string",
+            "enum": ["image/jpeg", "image/png", "image/webp", "image/heic"],
+            "example": "image/jpeg"
+          }
+        }
+      },
+      "AnalyzeRoomResponse": {
+        "type": "object",
+        "required": ["roomDescription", "detectedObjects"],
+        "properties": {
+          "roomDescription": {
+            "type": "string",
+            "description": "Descrição detalhada da geometria e iluminação do espaço.",
+            "example": "Sala de estar ampla com piso de porcelanato e parede com iluminação natural lateral."
+          },
+          "detectedObjects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "box"],
+              "properties": {
+                "name": { "type": "string", "example": "sofá" },
+                "box": {
+                  "type": "object",
+                  "required": ["ymin", "xmin", "ymax", "xmax"],
+                  "properties": {
+                    "ymin": { "type": "integer", "example": 250 },
+                    "xmin": { "type": "integer", "example": 100 },
+                    "ymax": { "type": "integer", "example": 780 },
+                    "xmax": { "type": "integer", "example": 890 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "GenerateImageRequest": {
+        "type": "object",
+        "required": ["originalImageBase64", "mimeType", "prompt"],
+        "properties": {
+          "originalImageBase64": { "type": "string", "description": "Foto original do ambiente em base64." },
+          "mimeType": { "type": "string", "example": "image/jpeg" },
+          "referenceImageBase64": { "type": "string", "description": "Foto do móvel de referência Nexa em base64 (opcional)." },
+          "referenceMimeType": { "type": "string", "example": "image/jpeg" },
+          "prompt": { "type": "string", "description": "Instrução textual para o inpainting/substituição.", "example": "Substituir sofá atual por sofá de alto padrão em linho cru com almofadas terracota." },
+          "aspectRatio": { "type": "string", "enum": ["1:1", "16:9", "4:3", "9:16"], "default": "1:1" }
+        }
+      },
+      "GenerateImageResponse": {
+        "type": "object",
+        "required": ["imageUrl"],
+        "properties": {
+          "imageUrl": {
+            "type": "string",
+            "description": "Data URI em base64 da imagem renderizada.",
+            "example": "data:image/png;base64,iVBORw0KGgo..."
+          }
+        }
+      },
+      "GenerateVideoRequest": {
+        "type": "object",
+        "required": ["imageBase64", "mimeType"],
+        "properties": {
+          "imageBase64": { "type": "string", "description": "Foto do ambiente redesenhado em base64." },
+          "mimeType": { "type": "string", "example": "image/jpeg" },
+          "productName": { "type": "string", "description": "Nome do produto Nexa em destaque.", "example": "Sofá Modular Milano" }
+        }
+      },
+      "GenerateVideoResponse": {
+        "type": "object",
+        "required": ["interactionId", "uri", "fileId"],
+        "properties": {
+          "interactionId": { "type": "string", "example": "int_abc123" },
+          "uri": { "type": "string", "example": "files/file-789xyz" },
+          "fileId": { "type": "string", "example": "file-789xyz" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Nexa Interiores - Agent Instructions (.well-known)
+# Canonical URL: https://nexainteriores.com.br/agent-instructions.txt
+
+See full instructions at: https://nexainteriores.com.br/agent-instructions.txt
+OpenAPI Spec: https://nexainteriores.com.br/openapi.json
+Documentation: https://nexainteriores.com.br/docs
+LLM Guide: https://nexainteriores.com.br/llms.txt

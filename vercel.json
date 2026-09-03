@@ -8,11 +8,51 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|images/|assets/|favicon|.*\\..*).*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "Accept",
+          "value": "(^|[,; ])text/markdown([,; ]|$)"
+        }
+      ],
+      "destination": "/api/markdown?path=$1"
+    },
+    {
+      "source": "/v2",
       "destination": "/index.html"
+    },
+    {
+      "source": "/v3",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/api/store-info",
+      "destination": "/api/store-info"
+    },
+    {
+      "source": "/api/collections",
+      "destination": "/api/collections"
+    },
+    {
+      "source": "/api/curation/request",
+      "destination": "/api/curation/request"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/error-fallback"
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept, Accept-Encoding"
+        }
+      ]
+    },
     {
       "source": "/images/(.*)",
       "headers": [

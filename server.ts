@@ -1,10 +1,12 @@
 import express from "express";
 import path from "path";
+import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { getMarkdownForPath } from "./src/lib/markdownContent.ts";
 
 // Carregar variáveis de ambiente
 dotenv.config();
@@ -39,9 +41,111 @@ interface InlineImage {
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 
   app.use(express.json({ limit: "50mb" }));
+
+  // Content negotiation (acceptmarkdown.com) and Vary header
+  app.use((req, res, next) => {
+    res.setHeader('Vary', 'Accept, Accept-Encoding');
+    const accept = req.headers.accept || '';
+    if (!req.path.startsWith('/api') && accept.includes('text/markdown')) {
+      const page = getMarkdownForPath(req.path);
+      const is404 = page.title.startsWith('404');
+      res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+      return res.status(is404 ? 404 : 200).send(page.markdown);
+    }
+    next();
+  });
+
+  // Servir arquivos estáticos de public (openapi.json, docs, about, etc.)
+  app.use(express.static(path.join(process.cwd(), 'public')));
+
+  // Endpoint Público 1: Informações da Loja e Showroom (NAP)
+  app.get("/api/store-info", (req, res) => {
+    res.json({
+      name: "Nexa Interiores",
+      brand: "Mobiliário de Alto Padrão e Curadoria Gratuita",
+      address: {
+        street: "Av. Norma Valério Corrêa",
+        number: "316",
+        neighborhood: "Jardim Botânico",
+        city: "Ribeirão Preto",
+        state: "SP",
+        postalCode: "14021-614",
+        country: "Brasil"
+      },
+      phone: "+5516997908686",
+      email: "contato@nexainteriores.com.br",
+      whatsappUrl: "https://wa.me/5516997908686",
+      openingHours: {
+        weekdays: "09:00 - 19:00",
+        saturday: "09:00 - 13:00",
+        sunday: "Fechado (Atendimento sob agendamento)"
+      },
+      coordinates: {
+        latitude: -21.215317,
+        longitude: -47.803685
+      }
+    });
+  });
+
+  // Endpoint Público 2: Coleções de Móveis
+  app.get("/api/collections", (req, res) => {
+    res.json({
+      categories: [
+        {
+          id: "sofas",
+          name: "Sofás de Alto Padrão",
+          description: "Sofás modulares e living com acabamento em linhos nobres e couros legítimos.",
+          styleHighlights: ["Linho Europeu", "Madeira Maciça Certificada", "Design Assinado"]
+        },
+        {
+          id: "poltronas",
+          name: "Poltronas de Design",
+          description: "Poltronas de desenho autoral, alta costura e marcenaria refinada.",
+          styleHighlights: ["Formas Orgânicas", "Ergonomia Escultural", "Edições Limitadas"]
+        },
+        {
+          id: "salas-de-jantar",
+          name: "Salas de Jantar de Luxo",
+          description: "Mesas imponentes em mármores exóticos e madeiras nobres com cadeiras exclusivas.",
+          styleHighlights: ["Tampos em Mármore", "Lâminas Naturais", "Conforto em Festas"]
+        },
+        {
+          id: "decoracao",
+          name: "Objetos de Decoração Exclusivos",
+          description: "Vasos de murano, esculturas, adornos e iluminação decorativa selecionados em feiras de design.",
+          styleHighlights: ["Vidro Murano", "Esculturas Autorais", "Peças Únicas"]
+        }
+      ]
+    });
+  });
+
+  // Endpoint Público 3: Solicitação de Curadoria Gratuita
+  app.post("/api/curation/request", (req, res) => {
+    const { customerName, customerPhone, city, roomType } = req.body || {};
+    if (!customerName || !customerPhone) {
+      return res.status(400).json({
+        error: {
+          code: "BAD_REQUEST",
+          message: "Os campos 'customerName' e 'customerPhone' são obrigatórios.",
+          hint: "Envie um JSON com 'customerName' e 'customerPhone' válidos.",
+          status: 400
+        }
+      });
+    }
+
+    res.json({
+      status: "success",
+      message: `Solicitação de curadoria gratuita recebida com sucesso para ${customerName}.`,
+      whatsappDirectLink: `https://wa.me/5516997908686?text=${encodeURIComponent(
+        `Olá! Meu nome é ${customerName}. Gostaria de agendar minha Curadoria de Interiores Gratuita${
+          roomType ? ` para o ambiente: ${roomType}` : ''
+        }${city ? ` em ${city}` : ''}.`
+      )}`
+    });
+  });
 
   // Endpoint 1: Analisar Geometria do Cômodo e Bounding Boxes dos móveis
   app.post("/api/analyze", async (req, res) => {
@@ -315,7 +419,43 @@ Materials and physics: <how light behaves>. Audio: near-silent, only very subtle
       }
     } catch (error: any) {
       console.error("Erro no streaming de vídeo:", error);
-      res.status(500).send(error.message);
+      res.status(500).json({
+        error: {
+          code: "INTERNAL_ERROR",
+          message: error.message || "Falha no streaming do vídeo.",
+          hint: "Verifique o fileId fornecido.",
+          status: 500
+        }
+      });
+    }
+  });
+
+  // API 404 Fallback: qualquer rota /api/* não encontrada retorna JSON padronizado
+  app.all('/api/*', (req, res) => {
+    res.status(404).json({
+      error: {
+        code: "NOT_FOUND",
+        message: `O endpoint de API ${req.method} ${req.originalUrl} não existe.`,
+        hint: "Consulte a especificação OpenAPI em /openapi.json ou a documentação em /docs para verificar os endpoints disponíveis.",
+        status: 404
+      }
+    });
+  });
+
+  // Global Error Handler para /api/*
+  app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (req.path.startsWith('/api')) {
+      const status = err.status || 500;
+      res.status(status).json({
+        error: {
+          code: err.code || "INTERNAL_ERROR",
+          message: err.message || "Ocorreu um erro interno no servidor.",
+          hint: "Consulte /openapi.json para validar os parâmetros de requisição.",
+          status
+        }
+      });
+    } else {
+      next(err);
     }
   });
 
@@ -340,8 +480,21 @@ Materials and physics: <how light behaves>. Audio: near-silent, only very subtle
     // Servir arquivos de produção compilados
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
+
+    const validPaths = new Set(['/', '/v2', '/v3', '/about', '/contact', '/privacy', '/docs']);
+
     app.get('*', (req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+      const cleanUrl = req.path.replace(/\/$/, '') || '/';
+      if (validPaths.has(cleanUrl)) {
+        res.sendFile(path.join(distPath, 'index.html'));
+      } else {
+        const page404 = path.join(distPath, '404.html');
+        if (fs.existsSync(page404)) {
+          res.status(404).sendFile(page404);
+        } else {
+          res.status(404).send('# 404 Not Found\n\nThe requested resource does not exist.');
+        }
+      }
     });
   }
 

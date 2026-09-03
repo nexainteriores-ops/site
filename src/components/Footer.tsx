@@ -30,23 +30,44 @@ export const Footer = () => {
           </p>
         </div>
 
-        <div className="flex gap-8">
-          <a 
-            href="https://instagram.com/nexainteriores" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="text-white/60 hover:text-white transition-colors"
-          >
-            Instagram
-          </a>
-          <a 
-            href="https://wa.me/5516997908686" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="text-white/60 hover:text-white transition-colors"
-          >
-            WhatsApp
-          </a>
+        <div className="flex flex-col sm:flex-row flex-wrap gap-8 text-sm">
+          <div className="flex flex-col gap-2">
+            <span className="text-[#D4AF37] font-semibold tracking-wider text-xs uppercase font-display">Institucional</span>
+            <a href="/about" className="text-white/60 hover:text-white transition-colors">Sobre Nós</a>
+            <a href="/contact" className="text-white/60 hover:text-white transition-colors">Contato & Showroom</a>
+            <a href="/privacy" className="text-white/60 hover:text-white transition-colors">Política de Privacidade</a>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span className="text-[#D4AF37] font-semibold tracking-wider text-xs uppercase font-display">Desenvolvedores & Agentes</span>
+            <a href="/docs" className="text-white/60 hover:text-white transition-colors">Documentação da API</a>
+            <a href="/openapi.json" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors">OpenAPI Spec (JSON)</a>
+            <a href="/llms.txt" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors">Guia para LLMs (llms.txt)</a>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span className="text-[#D4AF37] font-semibold tracking-wider text-xs uppercase font-display">Canais Oficiais</span>
+            <a 
+              href="https://instagram.com/nexainteriores" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-white/60 hover:text-white transition-colors flex items-center gap-1.5"
+            >
+              <Instagram size={14} />
+              Instagram
+            </a>
+            <a 
+              href="https://wa.me/5516997908686" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-white/60 hover:text-white transition-colors"
+            >
+              WhatsApp: (16) 99790-8686
+            </a>
+            <span className="text-white/40 text-xs max-w-[200px]">
+              Av. Norma Valério Corrêa, 316 - Ribeirão Preto, SP
+            </span>
+          </div>
         </div>
 
         <div className="text-white/60 text-xs text-center md:text-right">

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Agent & AI Guidance
 Sitemap: https://nexainteriores.com.br/sitemap.xml
+Agent-guidance: https://nexainteriores.com.br/llms.txt
+Agent-instructions: https://nexainteriores.com.br/agent-instructions.txt
