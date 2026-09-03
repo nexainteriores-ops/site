@@ -8,12 +8,27 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "Accept",
+          "value": {
+            "re": "text/markdown"
+          }
+        }
+      ],
+      "destination": "/api/markdown?path="
+    },
+    {
       "source": "/((?!api/|images/|assets/|favicon|.*\\..*).*)",
       "has": [
         {
           "type": "header",
           "key": "Accept",
-          "value": "(^|[,; ])text/markdown([,; ]|$)"
+          "value": {
+            "re": "text/markdown"
+          }
         }
       ],
       "destination": "/api/markdown?path=$1"
