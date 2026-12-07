@@ -319,6 +319,14 @@
     </div>
     <script type="module" src="/src/main.tsx"></script>
     <!-- Chatwoot Widget -->
+    <style>
+      .woot-widget-holder {
+        overflow: hidden !important;
+      }
+      .woot-widget-holder iframe {
+        height: calc(100% + 36px) !important;
+      }
+    </style>
     <script>
       (function(d,t) {
         var BASE_URL="https://chat.metanoias.com.br";
