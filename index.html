@@ -318,6 +318,23 @@
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Chatwoot Widget -->
+    <script>
+      (function(d,t) {
+        var BASE_URL="https://chat.metanoias.com.br";
+        var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+        g.src=BASE_URL+"/packs/js/sdk.js";
+        g.async = true;
+        s.parentNode.insertBefore(g,s);
+        g.onload=function(){
+          window.chatwootSDK.run({
+            websiteToken: 'cP8hx3qp4ruVskzjsbHsnu3g',
+            baseUrl: BASE_URL
+          })
+        }
+      })(document,"script");
+    </script>
+    <!-- End Chatwoot Widget -->
   </body>
 </html>
 
