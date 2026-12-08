@@ -4,6 +4,11 @@
       "source": "/whats",
       "destination": "https://chat.whatsapp.com/EGT9JtbiFU94ZStAdiQoNF?s=cl&p=i&mlu=4&amv=0",
       "permanent": true
+    },
+    {
+      "source": "/atendimento",
+      "destination": "https://chat.metanoias.com.br",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -35,19 +40,19 @@
     },
     {
       "source": "/v2",
-      "destination": "/index.html"
+      "destination": "/index"
     },
     {
       "source": "/v3",
-      "destination": "/index.html"
+      "destination": "/index"
     },
     {
-      "source": "/repaginada",
-      "destination": "/index.html"
+      "source": "/repaginada(.*)",
+      "destination": "/index"
     },
     {
       "source": "/admin(.*)",
-      "destination": "/index.html"
+      "destination": "/index"
     },
     {
       "source": "/api/store-info",

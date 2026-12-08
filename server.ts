@@ -61,6 +61,11 @@ async function startServer() {
   // Servir arquivos estáticos de public (openapi.json, docs, about, etc.)
   app.use(express.static(path.join(process.cwd(), 'public')));
 
+  // Redirecionamento /atendimento -> chat.metanoias.com.br
+  app.get("/atendimento", (req, res) => {
+    res.redirect(302, "https://chat.metanoias.com.br");
+  });
+
   // Endpoint Público 1: Informações da Loja e Showroom (NAP)
   app.get("/api/store-info", (req, res) => {
     res.json({
