@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import App from './App.tsx';
 import V2 from './V2.tsx';
 import V3 from './V3.tsx';
+import RepaginadaPage from './pages/repaginada/RepaginadaPage.tsx';
 import { AdminLayout } from './pages/admin/AdminLayout.tsx';
 import { AdminDashboard } from './pages/admin/AdminDashboard.tsx';
 import { AdminInbox } from './pages/admin/AdminInbox.tsx';
@@ -49,6 +50,7 @@ createRoot(document.getElementById('root')!).render(
       <Routes>
         {/* Vitrine do E-commerce Ultra-Premium */}
         <Route path="/" element={<App />} />
+        <Route path="/repaginada" element={<RepaginadaPage />} />
         <Route path="/v2" element={<V2 />} />
         <Route path="/v3" element={<V3 />} />
 

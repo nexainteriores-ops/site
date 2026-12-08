@@ -481,7 +481,7 @@ Materials and physics: <how light behaves>. Audio: near-silent, only very subtle
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
 
-    const validPaths = new Set(['/', '/v2', '/v3', '/about', '/contact', '/privacy', '/docs']);
+    const validPaths = new Set(['/', '/repaginada', '/v2', '/v3', '/about', '/contact', '/privacy', '/docs']);
 
     app.get('*', (req, res) => {
       const cleanUrl = req.path.replace(/\/$/, '') || '/';
