@@ -81,16 +81,27 @@ export const Collections = () => {
       description: "Sofás de luxo e design que definem o conceito de conforto e sofisticação para o seu ambiente.",
       image: "/images/sofas/s1.webp",
       items: [
-        { name: "Sofá Design Exclusivo", image: "/images/sofas/s1.webp" }
+        { name: "Sofá Retrátil Grafite", image: "/images/sofas/s1.webp" },
+        { name: "Sofá Living Verde Menta", image: "/images/sofas/s2.webp" },
+        { name: "Sofá Modular de Canto Terracota", image: "/images/sofas/s3.webp" },
+        { name: "Sofá Bouclé Off-White", image: "/images/sofas/s4.webp" },
+        { name: "Sofá Modular de Canto Oliva", image: "/images/sofas/s5.webp" },
+        { name: "Sofá Modular com Chaise Cinza", image: "/images/sofas/s6.webp" },
+        { name: "Sofá Living Integrado Cinza Claro", image: "/images/sofas/s7.webp" }
       ]
     },
     {
       id: "poltronas",
       title: "Poltronas",
       description: "Poltronas de design exclusivo, unindo ergonomia, arte e alto padrão para sua sala ou dormitório.",
-      image: "/images/poltronas/p1.webp",
+      image: "/images/poltronas/p5.webp",
       items: [
-        { name: "Poltrona Belga", image: "/images/poltronas/p1.webp" }
+        { name: "Poltrona Balanço Suspensa em Fibra", image: "/images/poltronas/p1.webp" },
+        { name: "Poltrona Reclinável Cinza", image: "/images/poltronas/p2.webp" },
+        { name: "Poltrona Reclinável Creme", image: "/images/poltronas/p3.webp" },
+        { name: "Chaise Redonda em Fibra Trançada", image: "/images/poltronas/p4.webp" },
+        { name: "Poltrona Terracota com Base em Madeira", image: "/images/poltronas/p5.webp" },
+        { name: "Poltrona Orgânica Terracota", image: "/images/poltronas/p6.webp" }
       ]
     },
     {
@@ -99,7 +110,21 @@ export const Collections = () => {
       description: "Mesas de jantar de alto padrão e cadeiras exclusivas para momentos inesquecíveis em sua residência.",
       image: "/images/salas-de-jantar/m1.webp",
       items: [
-        { name: "Mesa de Jantar Égyde", image: "/images/salas-de-jantar/m1.webp" }
+        { name: "Sala de Jantar Redonda Madeira Nobre", image: "/images/salas-de-jantar/m1.webp" },
+        { name: "Sala de Jantar Retangular 8 Lugares", image: "/images/salas-de-jantar/m2.webp" },
+        { name: "Sala de Jantar Redonda Caramelo", image: "/images/salas-de-jantar/m3.webp" },
+        { name: "Sala de Jantar Madeira Maciça", image: "/images/salas-de-jantar/m4.webp" },
+        { name: "Sala de Jantar Redonda Tampo Claro", image: "/images/salas-de-jantar/m5.webp" },
+        { name: "Sala de Jantar Retangular Nogueira", image: "/images/salas-de-jantar/m6.webp" },
+        { name: "Sala de Jantar Clássica 6 Lugares", image: "/images/salas-de-jantar/m7.webp" },
+        { name: "Sala de Jantar Contemporânea Caramelo", image: "/images/salas-de-jantar/m8.webp" },
+        { name: "Sala de Jantar Base Ripada", image: "/images/salas-de-jantar/m9.webp" },
+        { name: "Sala de Jantar Oval Tampo Pedra", image: "/images/salas-de-jantar/m10.webp" },
+        { name: "Sala de Jantar Oval Madeira Clara", image: "/images/salas-de-jantar/m11.webp" },
+        { name: "Sala de Jantar Retangular Natural", image: "/images/salas-de-jantar/m12.webp" },
+        { name: "Sala de Jantar 8 Lugares Linho", image: "/images/salas-de-jantar/m13.webp" },
+        { name: "Sala de Jantar Oval Nogueira", image: "/images/salas-de-jantar/m14.webp" },
+        { name: "Sala de Jantar Oval Orgânica", image: "/images/salas-de-jantar/m15.webp" }
       ]
     },
     {
@@ -108,25 +133,7 @@ export const Collections = () => {
       description: "Mesas de centro, lateral e apoio com design autoral, materiais nobres e acabamentos refinados.",
       image: "/images/mesas/m1.webp",
       items: [
-        { name: "Mesa Ághata", image: "/images/mesas/m1.webp" }
-      ]
-    },
-    {
-      id: "cadeiras",
-      title: "Cadeiras",
-      description: "Cadeiras autorais e ergonômicas que combinam conforto térmico, estética contemporânea e acabamento impecável.",
-      image: "/images/cadeiras/c1.webp",
-      items: [
-        { name: "Cadeira Stella", image: "/images/cadeiras/c1.webp" }
-      ]
-    },
-    {
-      id: "decoracao",
-      title: "Decoração",
-      description: "Objetos de arte, vasos e acessórios sofisticados que dão o toque final de personalidade aos seus espaços.",
-      image: "/images/decoracao/d1.webp",
-      items: [
-        { name: "Abajur Thomé", image: "/images/decoracao/d1.webp" }
+        { name: "Mesa de Centro Redonda em Madeira", image: "/images/mesas/m1.webp" }
       ]
     }
   ];
@@ -161,7 +168,7 @@ export const Collections = () => {
                 </a>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
                 {collections.map((item) => (
                   <FeatureCard 
                     key={item.id} 

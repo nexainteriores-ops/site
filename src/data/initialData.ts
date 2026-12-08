@@ -10,7 +10,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     tagline: 'Linhas orgânicas fluidas e conforto escultural',
     description: 'Com design inspirado nas formas naturais da arquitetura contemporânea, o Sofá Vesper combina módulos versáteis revestidos em linho cru europeu com estrutura interna em madeira maciça certificada e espuma viscoelástica de alta resiliência.',
     price: 34800,
-    images: ['/images/sofas/s1.webp', '/images/sofas/s4.webp'],
+    images: ['/images/sofas/s1.webp', '/images/sofas/s4.webp', '/images/sofas/s6.webp'],
     dimensions: { width: 320, depth: 120, height: 82, text: '320 x 120 x 82 cm (Modular)' },
     isReadyDelivery: true,
     deliveryTimeDays: 0,
@@ -44,7 +44,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     tagline: 'Presença imponente com costura artesanal de alfaiataria',
     description: 'Inspirado nos palacetes modernistas de Milão, este sofá possui proporções generosas com braços largos e detalhes de pesponto duplo feitos à mão. Uma peça que ancora o living com elegância atemporal.',
     price: 42500,
-    images: ['/images/sofas/s2.webp', '/images/sofas/s5.webp'],
+    images: ['/images/sofas/s2.webp', '/images/sofas/s5.webp', '/images/sofas/s7.webp'],
     dimensions: { width: 360, depth: 115, height: 85, text: '360 x 115 x 85 cm' },
     isReadyDelivery: false,
     deliveryTimeDays: 35,
@@ -98,7 +98,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     tagline: 'Silhueta orgânica com base giratória silenciosa em latão',
     description: 'A Poltrona Belga foi desenhada para criar um ponto de contemplação e leitura com conforto ergonômico ímpar. O espaldar curvado abraça o corpo, e sua base possui rotação com retorno suave de alto padrão.',
     price: 14200,
-    images: ['/images/poltronas/p1.webp', '/images/poltronas/p4.webp'],
+    images: ['/images/poltronas/p5.webp', '/images/poltronas/p6.webp', '/images/poltronas/p1.webp', '/images/poltronas/p2.webp', '/images/poltronas/p3.webp', '/images/poltronas/p4.webp'],
     dimensions: { width: 92, depth: 95, height: 84, text: '92 x 95 x 84 cm' },
     isReadyDelivery: true,
     deliveryTimeDays: 0,
@@ -130,7 +130,23 @@ export const INITIAL_PRODUCTS: Product[] = [
     tagline: 'Tampo imponente em Mármore Paraná e base cônica escultural',
     description: 'A Mesa Égyde é uma declaração de nobreza. Seu tampo em corte orgânico com bordas polidas tipo bisotê descansa com precisão sobre cones revestidos artesanalmente em lâmina de nogueira ou laca acetinada.',
     price: 52000,
-    images: ['/images/salas-de-jantar/m1.webp', '/images/salas-de-jantar/m2.webp'],
+    images: [
+      '/images/salas-de-jantar/m1.webp',
+      '/images/salas-de-jantar/m2.webp',
+      '/images/salas-de-jantar/m3.webp',
+      '/images/salas-de-jantar/m4.webp',
+      '/images/salas-de-jantar/m5.webp',
+      '/images/salas-de-jantar/m6.webp',
+      '/images/salas-de-jantar/m7.webp',
+      '/images/salas-de-jantar/m8.webp',
+      '/images/salas-de-jantar/m9.webp',
+      '/images/salas-de-jantar/m10.webp',
+      '/images/salas-de-jantar/m11.webp',
+      '/images/salas-de-jantar/m12.webp',
+      '/images/salas-de-jantar/m13.webp',
+      '/images/salas-de-jantar/m14.webp',
+      '/images/salas-de-jantar/m15.webp'
+    ],
     dimensions: { width: 300, depth: 130, height: 76, text: '300 x 130 x 76 cm (10 a 12 Lugares)' },
     isReadyDelivery: true,
     deliveryTimeDays: 0,
@@ -159,7 +175,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     tagline: 'Composição dinâmica de três alturas em mármore e latão',
     description: 'Desenvolvido para criar sobreposições elegantes em frente ao sofá. As três peças podem ser usadas unidas em um único ponto focal ou distribuídas pelo living.',
     price: 19800,
-    images: ['/images/mesas/m1.webp', '/images/mesas/m2.webp'],
+    images: ['/images/mesas/m1.webp'],
     dimensions: { width: 160, depth: 110, height: 38, text: 'Composição Trio: 160 x 110 cm' },
     isReadyDelivery: true,
     deliveryTimeDays: 0,
@@ -172,60 +188,6 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     sizes: ['Jogo com 3 mesas em alturas complementares'],
     specs: [{ label: 'Bordas', value: 'Facetadas e chanfradas à mão' }]
-  },
-
-  // --- CADEIRAS ---
-  {
-    id: 'cadeira-stella-01',
-    name: 'Cadeira de Jantar Stella',
-    category: 'cadeiras',
-    categoryLabel: 'Cadeiras de Design',
-    tagline: 'Leveza escultural, espaldar ergonômico e costura invisível',
-    description: 'Projetada para harmonizar com mesas imponentes sem pesar visualmente no ambiente. Revestida em linho nobre com pés em madeira maciça usinada.',
-    price: 3600,
-    images: ['/images/cadeiras/c1.webp', '/images/cadeiras/c2.webp'],
-    dimensions: { width: 56, depth: 58, height: 82, text: '56 x 58 x 82 cm' },
-    isReadyDelivery: true,
-    deliveryTimeDays: 0,
-    featured: true,
-    stockCount: 8,
-    fabrics: [
-      { id: 'f-linho-areia', name: 'Linho Areia', type: 'fabric', previewColor: '#E2DBD0' },
-      { id: 'f-couro-champagne', name: 'Couro Soleta Natural', type: 'fabric', previewColor: '#C49B71', extraPrice: 650 }
-    ],
-    finishes: [
-      { id: 'fn-carvalho', name: 'Madeira Maciça Carvalho', type: 'finish', previewColor: '#A8926D' },
-      { id: 'fn-nogueira', name: 'Madeira Maciça Nogueira', type: 'finish', previewColor: '#5C3826' }
-    ],
-    sizes: ['Padrão Jantar'],
-    specs: [{ label: 'Resistência', value: 'Certificada para até 160kg com estabilidade total' }]
-  },
-
-  // --- DECORAÇÃO ---
-  {
-    id: 'decor-thome-01',
-    name: 'Abajur de Murano e Latão Forjado Thomé',
-    category: 'decoracao',
-    categoryLabel: 'Objetos de Decoração Exclusivos',
-    tagline: 'Vidro soprado artesanalmente em Murano com haste em latão puro',
-    description: 'Cada peça possui pequenas bolhas e variações térmicas que atestam sua autenticidade milenar. A luz difusa cria uma atmosfera acolhedora e intimista.',
-    price: 8900,
-    images: ['/images/decoracao/d1.webp', '/images/decoracao/d3.webp'],
-    dimensions: { width: 38, depth: 38, height: 62, text: '38 x 38 x 62 cm' },
-    isReadyDelivery: true,
-    deliveryTimeDays: 0,
-    featured: true,
-    stockCount: 2,
-    fabrics: [],
-    finishes: [
-      { id: 'fn-ouro-ambar', name: 'Vidro Murano Âmbar com Pó de Ouro 24k', type: 'finish', previewColor: '#D4AF37' },
-      { id: 'fn-fume', name: 'Vidro Murano Fumê Escovado', type: 'finish', previewColor: '#555555' }
-    ],
-    sizes: ['Único'],
-    specs: [
-      { label: 'Autenticidade', value: 'Certificado de vidro artístico italiano acompanhado' },
-      { label: 'Fiação', value: 'Cabo revestido em tecido dourado com dimerização suave' }
-    ]
   }
 ];
 

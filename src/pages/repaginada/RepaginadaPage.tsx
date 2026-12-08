@@ -217,10 +217,10 @@ const MacroEnvironments = ({ onSelectCategory }: MacroEnvironmentsProps) => {
       categoryKey: 'mesas',
     },
     {
-      title: 'Objetos de Arte',
-      subtitle: 'Vidros de Murano, esculturas e iluminação decorativa.',
-      image: '/images/decoracao/d1.webp',
-      categoryKey: 'decoracao',
+      title: 'Poltronas',
+      subtitle: 'Poltronas de design autoral, ergonomia e alto padrão.',
+      image: '/images/poltronas/p5.webp',
+      categoryKey: 'poltronas',
     },
   ];
 

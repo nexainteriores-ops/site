@@ -397,7 +397,7 @@ export const AdminInventory: React.FC = () => {
                 </div>
                 <div className="flex flex-wrap gap-1.5 mt-2">
                   <span className="text-[10px] text-stone-500 mr-1">Sugestões locais:</span>
-                  {['/images/sofas/s1.webp', '/images/poltronas/p1.webp', '/images/salas-de-jantar/m1.webp', '/images/mesas/m1.webp', '/images/cadeiras/c1.webp', '/images/decoracao/d1.webp'].map(url => (
+                  {['/images/sofas/s1.webp', '/images/poltronas/p5.webp', '/images/salas-de-jantar/m1.webp', '/images/mesas/m1.webp'].map(url => (
                     <button
                       key={url}
                       type="button"

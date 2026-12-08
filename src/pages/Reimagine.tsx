@@ -18,16 +18,16 @@ const DEFAULT_CATALOG: CatalogItemType[] = [
   { id: 'sofa-1', name: 'Sofá Design', category: 'sofa', icon: '🛋️', description: 'Design contemporâneo e linhas orgânicas fluidas.', imageUrl: '/images/sofas/s1.webp' },
   { id: 'sofa-2', name: 'Sofá Contemporâneo', category: 'sofa', icon: '🛋️', description: 'Estrutura robusta com conforto ultra premium.', imageUrl: '/images/sofas/s2.webp' },
   { id: 'sofa-4', name: 'Sofá Minimalista', category: 'sofa', icon: '🛋️', description: 'Linhas retas e design clean e sofisticado.', imageUrl: '/images/sofas/s4.webp' },
-  { id: 'sofa-6', name: 'Sofá Elegance', category: 'sofa', icon: '🛋️', description: 'Sofá luxuoso com acabamentos impecáveis.', imageUrl: '/images/sofas/s6_v3.webp' },
+  { id: 'sofa-6', name: 'Sofá Elegance', category: 'sofa', icon: '🛋️', description: 'Sofá luxuoso com acabamentos impecáveis.', imageUrl: '/images/sofas/s6.webp' },
 
   // Poltronas
-  { id: 'poltrona-1', name: 'Poltrona Exclusiva', category: 'chair', icon: '💺', description: 'Linhas curvas sofisticadas e base giratória refinada.', imageUrl: '/images/poltronas/74594662-DCB1-42B4-BB1D-B1A85BD3FDC0.webp' },
+  { id: 'poltrona-1', name: 'Poltrona Exclusiva', category: 'chair', icon: '💺', description: 'Linhas curvas sofisticadas e base giratória refinada.', imageUrl: '/images/poltronas/p5.webp' },
   { id: 'poltrona-2', name: 'Poltrona Classic', category: 'chair', icon: '💺', description: 'Conforto atemporal com alto padrão de estofamento.', imageUrl: '/images/poltronas/p1.webp' },
   { id: 'poltrona-3', name: 'Poltrona Velvet', category: 'chair', icon: '💺', description: 'Toque aveludado luxuoso e ergonomia perfeita.', imageUrl: '/images/poltronas/p2.webp' },
   { id: 'poltrona-4', name: 'Poltrona Lounge', category: 'chair', icon: '💺', description: 'Ideal para ambientes de leitura e descanso premium.', imageUrl: '/images/poltronas/p4.webp' },
 
   // Salas de Jantar / Mesas
-  { id: 'mesa-1', name: 'Mesa de Jantar Alto Padrão', category: 'table', icon: '🪑', description: 'Tampo nobre e pés esculturais de design exclusivo.', imageUrl: '/images/salas-de-jantar/D976339B-E0C1-4249-A47F-E6C2C9FB7EF7.webp' },
+  { id: 'mesa-1', name: 'Mesa de Jantar Alto Padrão', category: 'table', icon: '🪑', description: 'Tampo nobre e pés esculturais de design exclusivo.', imageUrl: '/images/salas-de-jantar/m11.webp' },
   { id: 'mesa-2', name: 'Mesa de Jantar Exclusiva', category: 'table', icon: '🪑', description: 'Mesa contemporânea ideal para jantares sofisticados.', imageUrl: '/images/salas-de-jantar/m2.webp' },
   { id: 'mesa-3', name: 'Mesa de Jantar Clássica', category: 'table', icon: '🪑', description: 'Elegância clássica com materiais de altíssima qualidade.', imageUrl: '/images/salas-de-jantar/m3.webp' },
 ];
