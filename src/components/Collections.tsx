@@ -126,15 +126,6 @@ export const Collections = () => {
         { name: "Sala de Jantar Oval Nogueira", image: "/images/salas-de-jantar/m14.webp" },
         { name: "Sala de Jantar Oval Orgânica", image: "/images/salas-de-jantar/m15.webp" }
       ]
-    },
-    {
-      id: "mesas",
-      title: "Mesas",
-      description: "Mesas de centro, lateral e apoio com design autoral, materiais nobres e acabamentos refinados.",
-      image: "/images/mesas/m1.webp",
-      items: [
-        { name: "Mesa de Centro Redonda em Madeira", image: "/images/mesas/m1.webp" }
-      ]
     }
   ];
 
@@ -168,7 +159,7 @@ export const Collections = () => {
                 </a>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 {collections.map((item) => (
                   <FeatureCard 
                     key={item.id} 
