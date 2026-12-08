@@ -42,6 +42,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/admin(.*)",
+      "destination": "/index.html"
+    },
+    {
       "source": "/api/store-info",
       "destination": "/api/store-info"
     },

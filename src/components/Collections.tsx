@@ -1,225 +1,251 @@
-import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, ChevronRight, ArrowLeft } from 'lucide-react';
-import { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
+import { useState, useEffect, KeyboardEvent } from 'react';
 import { trackViewContent, trackInstagramClick } from '../lib/fbPixel';
+import { nexaStore, formatBRL } from '../lib/store';
+import { Product } from '../types';
+import { ProductDetailModal } from './ProductDetailModal';
 
-interface FeatureCardProps {
-  title: string;
-  description: string;
-  image: string;
-  onClick?: () => void;
+const CATEGORY_TABS: { key: string; label: string }[] = [
+  { key: 'all', label: 'Coleção Completa' },
+  { key: 'sofas', label: 'Sofás' },
+  { key: 'poltronas', label: 'Poltronas' },
+  { key: 'salas-de-jantar', label: 'Salas de Jantar' },
+  { key: 'mesas', label: 'Mesas' },
+  { key: 'cadeiras', label: 'Cadeiras' },
+  { key: 'decoracao', label: 'Decoração' },
+];
+
+interface CollectionsProps {
+  activeCategory?: string;
+  onCategoryChange?: (category: string) => void;
 }
 
-const FeatureCard = ({ title, description, image, onClick }: FeatureCardProps) => {
-  const [imgSrc, setImgSrc] = useState(image);
+export const Collections = ({
+  activeCategory: controlledCategory,
+  onCategoryChange,
+}: CollectionsProps) => {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [internalCategory, setInternalCategory] = useState<string>('all');
+  const [onlyReadyDelivery, setOnlyReadyDelivery] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
-  return (
-    <motion.div 
-      whileHover={{ y: -10 }}
-      onClick={onClick}
-      className="group relative overflow-hidden rounded-3xl aspect-[4/5] md:aspect-[3/4] glass cursor-pointer max-w-sm mx-auto w-full"
-    >
-      <img 
-        src={imgSrc} 
-        alt={title} 
-        loading="lazy"
-        onError={() => setImgSrc("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=800")}
-        className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700"
-        referrerPolicy="no-referrer"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-      <div className="absolute bottom-0 left-0 p-6 md:p-8">
-        <h3 className="text-lg md:text-xl font-display font-bold mb-2 text-white">{title}</h3>
-        <p className="text-white/80 text-[10px] md:text-xs leading-relaxed max-w-[180px]">{description}</p>
-        <div className="mt-4 flex items-center gap-2 text-[10px] md:text-xs font-bold uppercase tracking-wider text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity">
-          Explorar <ChevronRight size={14} />
-        </div>
-      </div>
-    </motion.div>
-  );
-};
-
-interface CollectionItemProps {
-  item: { name: string; image: string };
-  index: number;
-}
-
-const CollectionItem = ({ item, index }: CollectionItemProps) => {
-  const [itemImg, setItemImg] = useState(item.image);
-  
-  return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
-      className="group relative aspect-[4/3] sm:aspect-square rounded-3xl overflow-hidden glass border-white/5"
-    >
-      <img 
-        src={itemImg} 
-        alt={item.name} 
-        loading="lazy"
-        onError={() => setItemImg("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=400")}
-        className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-110 transition-transform duration-700"
-        referrerPolicy="no-referrer"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80" />
-      <div className="absolute bottom-0 left-0 p-6 md:p-8">
-        <p className="text-base md:text-xl font-display font-medium text-white/90">{item.name}</p>
-      </div>
-    </motion.div>
-  );
-};
-
-export const Collections = () => {
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-
-  const collections = [
-    {
-      id: "sofas",
-      title: "Sofás",
-      description: "Sofás de luxo e design que definem o conceito de conforto e sofisticação para o seu ambiente.",
-      image: "/images/sofas/s1.webp",
-      items: [
-        { name: "Sofá Design Exclusivo", image: "/images/sofas/s1.webp" }
-      ]
-    },
-    {
-      id: "poltronas",
-      title: "Poltronas",
-      description: "Poltronas de design exclusivo, unindo ergonomia, arte e alto padrão para sua sala ou dormitório.",
-      image: "/images/poltronas/p1.webp",
-      items: [
-        { name: "Poltrona Belga", image: "/images/poltronas/p1.webp" }
-      ]
-    },
-    {
-      id: "dining",
-      title: "Salas de Jantar",
-      description: "Mesas de jantar de alto padrão e cadeiras exclusivas para momentos inesquecíveis em sua residência.",
-      image: "/images/salas-de-jantar/m1.webp",
-      items: [
-        { name: "Mesa de Jantar Égyde", image: "/images/salas-de-jantar/m1.webp" }
-      ]
-    },
-    {
-      id: "mesas",
-      title: "Mesas",
-      description: "Mesas de centro, lateral e apoio com design autoral, materiais nobres e acabamentos refinados.",
-      image: "/images/mesas/m1.webp",
-      items: [
-        { name: "Mesa Ághata", image: "/images/mesas/m1.webp" }
-      ]
-    },
-    {
-      id: "cadeiras",
-      title: "Cadeiras",
-      description: "Cadeiras autorais e ergonômicas que combinam conforto térmico, estética contemporânea e acabamento impecável.",
-      image: "/images/cadeiras/c1.webp",
-      items: [
-        { name: "Cadeira Stella", image: "/images/cadeiras/c1.webp" }
-      ]
-    },
-    {
-      id: "decoracao",
-      title: "Decoração",
-      description: "Objetos de arte, vasos e acessórios sofisticados que dão o toque final de personalidade aos seus espaços.",
-      image: "/images/decoracao/d1.webp",
-      items: [
-        { name: "Abajur Thomé", image: "/images/decoracao/d1.webp" }
-      ]
+  const activeCategory = controlledCategory ?? internalCategory;
+  const setActiveCategory = (category: string) => {
+    if (onCategoryChange) {
+      onCategoryChange(category);
+    } else {
+      setInternalCategory(category);
     }
-  ];
+  };
 
-  const selectedCategory = collections.find(c => c.id === activeCategory);
+  useEffect(() => {
+    setProducts(nexaStore.getProducts());
+    const handleUpdate = () => setProducts(nexaStore.getProducts());
+    window.addEventListener('nexa-store-update', handleUpdate);
+    return () => window.removeEventListener('nexa-store-update', handleUpdate);
+  }, []);
+
+  const filteredProducts = products.filter((p) => {
+    const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+    const matchesReady = !onlyReadyDelivery || p.isReadyDelivery;
+    return matchesCat && matchesReady;
+  });
+
+  const handleOpenProduct = (product: Product) => {
+    trackViewContent(product.name, product.category);
+    setSelectedProduct(product);
+  };
+
+  const handleCardKeyDown = (e: KeyboardEvent<HTMLDivElement>, product: Product) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleOpenProduct(product);
+    }
+  };
 
   return (
-    <section id="colecoes" className="py-20 md:py-24 px-6 bg-black min-h-[600px]">
-      <div className="max-w-6xl mx-auto">
-        <AnimatePresence mode="wait">
-          {!activeCategory ? (
-            <motion.div 
-              key="grid"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-            >
-              <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-8">
-                <div className="max-w-3xl">
-                  <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 md:mb-6 tracking-tight text-white">Catálogo Exclusivo. <br /> Curadoria Gratuita.</h2>
-                  <p className="text-white/80 text-base md:text-lg">Nossa equipe de especialistas oferece curadoria de interiores gratuita. Escolha os melhores sofás de luxo, poltronas, salas de jantar, mesas, cadeiras e itens de decoração, selecionados a dedo diretamente das maiores feiras de design para a sua casa em Ribeirão Preto.</p>
-                </div>
-                <a 
-                  href="https://instagram.com/nexainteriores" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  onClick={() => trackInstagramClick()}
-                  className="flex items-center gap-2 text-white/80 hover:text-white transition-colors group text-sm md:text-base"
-                >
-                  Ver catálogo completo no Instagram
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                </a>
-              </div>
+    <section
+      id="colecoes"
+      className="py-24 md:py-32 px-4 sm:px-6 bg-surface-base border-t border-white/10"
+    >
+      <div className="max-w-7xl mx-auto space-y-12">
+        {/* Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-white/10">
+          <div className="max-w-2xl">
+            <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-champagne block mb-4">
+              Catálogo Autoral
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-serif font-medium tracking-tight text-ink-primary leading-[1.1]">
+              Mobiliário selecionado <br />
+              <span className="italic font-normal text-champagne-light">
+                direto das maiores feiras mundiais.
+              </span>
+            </h2>
+            <p className="text-ink-secondary text-sm sm:text-base mt-5 leading-relaxed max-w-[60ch]">
+              Peças em linhos nobres, couros legítimos e mármores naturais. Consulte disponibilidade imediata em nosso showroom em Ribeirão Preto ou personalize medidas e acabamentos com nosso concierge.
+            </p>
+          </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                {collections.map((item) => (
-                  <FeatureCard 
-                    key={item.id} 
-                    title={item.title} 
-                    description={item.description} 
-                    image={item.image} 
-                    onClick={() => {
-                      trackViewContent(item.title, item.id);
-                      setActiveCategory(item.id);
-                    }}
-                  />
-                ))}
-              </div>
-            </motion.div>
-          ) : (
-            <motion.div 
-              key="detail"
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
-              className="space-y-12 md:space-y-16"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <button 
-                  onClick={() => setActiveCategory(null)}
-                  className="flex items-center gap-2 text-white/60 hover:text-white transition-colors group w-fit"
+          <a
+            href="https://instagram.com/nexainteriores"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackInstagramClick()}
+            className="inline-flex items-center gap-2.5 text-ink-secondary hover:text-ink-primary transition-colors group text-xs uppercase tracking-[0.18em] pb-1 border-b border-white/20 hover:border-champagne self-start lg:self-end"
+          >
+            <span>Ver acervo no Instagram</span>
+            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+          </a>
+        </div>
+
+        {/* Category Filter Tabs & Showroom Toggle */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div
+            role="tablist"
+            aria-label="Filtrar catálogo por categoria"
+            className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none"
+          >
+            {CATEGORY_TABS.map((tab) => {
+              const isActive = activeCategory === tab.key;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  key={tab.key}
+                  onClick={() => setActiveCategory(tab.key)}
+                  className={`px-4 py-2 text-xs uppercase tracking-[0.16em] whitespace-nowrap transition-colors border cursor-pointer ${
+                    isActive
+                      ? 'bg-ink-primary text-surface-base border-ink-primary font-semibold'
+                      : 'bg-transparent text-ink-secondary hover:text-ink-primary border-white/10 hover:border-white/25'
+                  }`}
                 >
-                  <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-                  Voltar para Coleções
+                  {tab.label}
                 </button>
-                <h2 className="text-2xl md:text-5xl font-display font-bold tracking-tight text-gradient">
-                  {selectedCategory?.title}
-                </h2>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            aria-pressed={onlyReadyDelivery}
+            onClick={() => setOnlyReadyDelivery(!onlyReadyDelivery)}
+            className={`inline-flex items-center gap-2.5 px-4 py-2 text-xs uppercase tracking-[0.15em] transition-colors self-start md:self-auto border cursor-pointer ${
+              onlyReadyDelivery
+                ? 'bg-champagne/15 text-champagne-light border-champagne/50'
+                : 'bg-transparent text-ink-secondary border-white/10 hover:border-white/25 hover:text-ink-primary'
+            }`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                onlyReadyDelivery ? 'bg-champagne' : 'bg-ink-muted'
+              }`}
+            />
+            <span>Pronta-Entrega Showroom</span>
+          </button>
+        </div>
+
+        {/* Products Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {filteredProducts.map((product, idx) => (
+            <motion.div
+              key={product.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Ver detalhes e personalizar ${product.name}`}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.25) }}
+              onClick={() => handleOpenProduct(product)}
+              onKeyDown={(e) => handleCardKeyDown(e, product)}
+              className="group relative rounded-sm overflow-hidden bg-surface-elevated border border-white/10 hover:border-champagne/50 cursor-pointer transition-colors duration-300 flex flex-col justify-between"
+            >
+              {/* Image Container */}
+              <div className="relative aspect-[4/3] overflow-hidden bg-surface-base">
+                <img
+                  src={product.images[0]}
+                  alt={product.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-surface-elevated/70 via-transparent to-transparent" />
+
+                {/* Restrained Quiet-Luxury Availability Tag */}
+                <div className="absolute top-3 left-3">
+                  <span className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] px-2.5 py-1 bg-surface-base/85 text-ink-primary border border-white/15 backdrop-blur-sm">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        product.isReadyDelivery ? 'bg-champagne' : 'bg-ink-secondary'
+                      }`}
+                    />
+                    <span>
+                      {product.isReadyDelivery ? 'Showroom' : 'Sob Encomenda'}
+                    </span>
+                  </span>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
-                {selectedCategory?.items.map((item, i) => (
-                  <CollectionItem key={i} item={item} index={i} />
-                ))}
-              </div>
+              {/* Product Info */}
+              <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                <div>
+                  <span className="text-[11px] uppercase font-medium tracking-[0.2em] text-champagne block mb-1.5">
+                    {product.categoryLabel}
+                  </span>
+                  <h3 className="text-xl font-serif font-medium text-ink-primary group-hover:text-champagne-light transition-colors">
+                    {product.name}
+                  </h3>
+                  <p className="text-sm text-ink-secondary mt-2 line-clamp-2 leading-relaxed">
+                    {product.tagline}
+                  </p>
+                </div>
 
-              <div className="glass p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] text-center border-white/5">
-                <h3 className="text-xl md:text-3xl font-display font-bold mb-4 text-white">Deseja ver estas peças de perto?</h3>
-                <p className="text-white/80 text-sm md:text-base mb-8 max-w-lg mx-auto">
-                  Cada detalhe, textura e acabamento foi pensado para proporcionar uma experiência única. Visite nossa loja em Ribeirão Preto.
-                </p>
-                <a 
-                  href="#visita" 
-                  onClick={() => setActiveCategory(null)}
-                  className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 bg-white text-black rounded-full font-bold hover:bg-white/90 transition-all text-sm md:text-base"
-                >
-                  Agendar Visita <ChevronRight size={16} />
-                </a>
+                <div className="pt-4 border-t border-white/10 flex items-end justify-between">
+                  <div>
+                    <span className="text-[11px] uppercase tracking-[0.14em] text-ink-muted block mb-0.5">
+                      A partir de
+                    </span>
+                    <span className="text-lg font-serif font-medium text-ink-primary">
+                      {formatBRL(product.price)}
+                    </span>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 text-xs font-medium uppercase tracking-[0.16em] text-champagne group-hover:translate-x-1 transition-transform">
+                    <span>Detalhes</span>
+                    <ChevronRight size={15} />
+                  </span>
+                </div>
               </div>
             </motion.div>
-          )}
-        </AnimatePresence>
+          ))}
+        </div>
+
+        {/* Empty State */}
+        {filteredProducts.length === 0 && (
+          <div className="py-20 text-center space-y-4 border border-white/10 bg-surface-elevated">
+            <p className="text-ink-secondary text-sm">
+              Nenhuma peça encontrada com os filtros selecionados.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory('all');
+                setOnlyReadyDelivery(false);
+              }}
+              className="text-xs uppercase tracking-[0.18em] text-champagne hover:text-champagne-light underline underline-offset-4 cursor-pointer"
+            >
+              Limpar filtros
+            </button>
+          </div>
+        )}
       </div>
+
+      {/* Product Detail Modal */}
+      <ProductDetailModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+      />
     </section>
   );
 };

@@ -485,7 +485,7 @@ Materials and physics: <how light behaves>. Audio: near-silent, only very subtle
 
     app.get('*', (req, res) => {
       const cleanUrl = req.path.replace(/\/$/, '') || '/';
-      if (validPaths.has(cleanUrl)) {
+      if (validPaths.has(cleanUrl) || cleanUrl.startsWith('/admin')) {
         res.sendFile(path.join(distPath, 'index.html'));
       } else {
         const page404 = path.join(distPath, '404.html');
