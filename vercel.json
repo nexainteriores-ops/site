@@ -9,6 +9,11 @@
       "source": "/atendimento",
       "destination": "https://chat.metanoias.com.br",
       "permanent": false
+    },
+    {
+      "source": "/2",
+      "destination": "/2/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -26,7 +31,7 @@
       "destination": "/api/markdown?path="
     },
     {
-      "source": "/((?!api/|images/|assets/|favicon|.*\\..*).*)",
+      "source": "/((?!api/|images/|assets/|2/|favicon|.*\\..*).*)",
       "has": [
         {
           "type": "header",
